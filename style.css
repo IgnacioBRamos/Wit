@@ -112,6 +112,14 @@ img{
     color: #ECEAEB;
 }
 
+.section-container h2{
+    text-align: center;
+    margin: 5rem;
+    font-size: var(--step-4);
+    font-family: "Archia", sans-serif;
+    font-weight: 900;
+}       
+
 /* Header Styles */
 .header {
     position: sticky;
@@ -130,6 +138,10 @@ img{
 /* Sección de servicios */
 .services-section {
     margin-top: 8rem;
+}
+
+.services-section .section-container {
+    text-align: center;
 }
 
 /* Sección de footer */
@@ -489,7 +501,7 @@ img{
 
 
 
-.services-section span{
+.services-section h2{
     /*
         background: linear-gradient(to right, #FF6600, #DE0AFF);
         background-clip: text;
@@ -500,21 +512,25 @@ img{
     font-family: "Archia", sans-serif;
     font-weight: 900;
     position: relative;
-    
+    display: inline-block;
+    width: fit-content;
+    text-align: center;
+    margin: 0 auto;
 }
 
-.services-section span::after{
+.services-section h2::after{
     content: "";
     position: absolute;
     color: #00000071;
     bottom: 0;
     left: 0;
-    width: 100%;
+    width: 0%;
     height: 4px;
     background: linear-gradient(to right, #FF6600, #DE0AFF);;
+    transition: width 0.8s ease;
 }
 
-.services-section span::after:hover{
+.services-section h2.animated::after{
     width: 100%;
 }
 
@@ -553,6 +569,22 @@ img{
     font-family: "Archia",sans-serif !important;
     font-weight: 600;
     color: #00DA85;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.card-title .title-icon{
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: #00DA85;
+    transition: color 0.3s ease;
+}
+
+.business-cards .card:hover .card-title .title-icon{
+    color: var(--color-text);
 }
 
 .business-cards .card p{
@@ -604,6 +636,7 @@ img{
 .footer{
     display: flex;
     justify-content: space-between;
+    
     flex-wrap: wrap;
     margin: 8rem 0 2rem 0;
 }
@@ -715,13 +748,7 @@ main .section-container a{
     flex-wrap: wrap;
     gap: 3rem;
 }
-.section-container h2{
-    text-align: center;
-    margin: 5rem;
-    font-size: var(--step-4);
-    font-family: "Archia", sans-serif;
-    font-weight: 900;
-}   
+
 .form-container{
     padding: var(--spacing-lg);
     background-color: var(--color-surface);

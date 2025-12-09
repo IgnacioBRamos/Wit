@@ -192,3 +192,24 @@ async function handlesubmit(event) {
     phoneError.style.display = "none"
     checkboxError.style.display = "none"
 }
+
+// Animación del subrayado en la sección de servicios
+const servicesSection = document.querySelector('.services-section');
+const servicesH2 = document.querySelector('.services-section h2');
+
+if (servicesSection && servicesH2) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        servicesH2.classList.add('animated');
+      } else {
+        servicesH2.classList.remove('animated');
+      }
+    });
+  }, {
+    threshold: 0.2, // Se activa cuando el 20% de la sección es visible
+    rootMargin: '0px'
+  });
+
+  observer.observe(servicesSection);
+}
