@@ -454,16 +454,21 @@ img {
     border-bottom: 1px solid var(--color-line);
 }
 
+/* El arte usa object-fit: cover; si ocupara todo el ancho en pantallas muy anchas
+   (2560px) se escalaría tanto que el zorro quedaría debajo del navbar. Por eso su
+   ancho tiene un tope (--hero-art-max) y queda centrado; ver @media (min-width: 1681px). */
 .hero-art {
+    --hero-art-max: 1680px;
     position: absolute;
     inset: 0;
-    width: 100%;
+    width: min(100%, var(--hero-art-max));
+    margin-inline: auto;
     max-inline-size: none;
     height: 100%;
     object-fit: cover;
     object-position: 62% 50%;
     pointer-events: none;
-    --hero-art-opacity: 1;
+    --hero-art-opacity: 0.5;
     opacity: var(--hero-art-opacity);
     animation: heroArtIn 1.8s ease-out both;
 }
@@ -689,9 +694,16 @@ img {
 
 .business-cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
     width: 100%;
+}
+
+/* Con 3 columnas, 10 cards dejan 1 sola en la última fila: la centramos */
+@media screen and (min-width: 993px) {
+    .business-cards .card:last-child:nth-child(3n + 1) {
+        grid-column: 2;
+    }
 }
 
 .business-cards .card {
@@ -704,7 +716,6 @@ img {
     border: 1px solid var(--color-card-border); /* separa la card del fondo de la franja */
     background-color: var(--color-surface);
     border-radius: var(--border-radius-md);
-    text-align: center;
     transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
@@ -737,7 +748,7 @@ img {
 
 .probando,
 .probando1 {
-    align-self: center;
+    align-self: self-start;
     padding: 0.5rem;
     background-color: var(--color-primary);
     border-radius: 50%;
@@ -850,7 +861,16 @@ img {
 }
 
 .comparison-panel--featured .comparison-list__marker {
+    margin-top: 0.1rem;
     color: var(--color-accent-pink);
+    font-size: 1.25rem; /* checks más grandes (20px), como en el diseño */
+}
+
+/* El ícono del sprite es de trazo fino: un stroke del mismo color lo engrosa */
+.comparison-panel--featured .comparison-list__marker .icon {
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
 }
 
 .comparison-list__item p {
@@ -1616,6 +1636,15 @@ form textarea:focus {
 
 /* ==================== 16) MEDIA QUERIES ==================== */
 
+/* Pantallas más anchas que el tope del arte del hero: las ondas se desvanecen
+   hacia los costados en vez de cortarse en seco. */
+@media screen and (min-width: 1681px) {
+    .hero-art {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+    }
+}
+
 @media screen and (min-width: 2560px) {
     :root {
         --section-gutter: clamp(2rem, 3vw, 4rem);
@@ -1633,12 +1662,6 @@ form textarea:focus {
 @media screen and (max-width: 1440px) {
     .comparison-grid {
         gap: 1.5rem;
-    }
-}
-
-@media screen and (max-width: 1150px) {
-    .business-cards {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
