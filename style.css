@@ -937,6 +937,11 @@ img {
     grid-area: span 2 / span 2;
 }
 
+/* Alto (2 filas): para fotos verticales */
+.gallery-item--tall {
+    grid-row: span 2;
+}
+
 .gallery-item__figure {
     position: relative;
     display: flex;
@@ -989,7 +994,8 @@ img {
 
 /* Con foto, degradado para que el texto se lea */
 .gallery-item__figure:has(img) .gallery-item__caption {
-    background: linear-gradient(to top, rgba(0, 14, 55, 0.9), transparent);
+    padding-top: 3.5rem; /* degradado más alto: fotos claras (paredes blancas) */
+    background: linear-gradient(to top, rgba(0, 14, 55, 0.95) 30%, transparent);
 }
 
 /* ==================== 12) CONTACT Y FORMULARIO ==================== */

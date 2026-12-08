@@ -523,9 +523,8 @@
     </section>
 
     <!-- Gallery Section
-         Fotos pendientes: para cada ítem, agregá dentro del <figure> un
-         <img src="images/gallery/....webp" alt="(descripción)" width="..." height="..." loading="lazy" decoding="async">
-         El cartel "Your photo" se oculta solo cuando el ítem tiene imagen. -->
+         Fotos en images/work/ (WebP). Para agregar una: <img> dentro del <figure> con alt, width, height y
+         loading="lazy"; el cartel "Your photo" se oculta solo. object-position ajusta el encuadre del recorte. -->
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
         <div class="section-container">
             <header class="section-header">
@@ -537,38 +536,42 @@
             <ul class="gallery-grid">
                 <li class="gallery-item gallery-item--featured">
                     <figure class="gallery-item__figure">
-                        <span class="gallery-item__placeholder" aria-hidden="true">Your photo</span>
-                        <figcaption class="gallery-item__caption">Server infrastructure</figcaption>
+                        <img src="images/work/network-rack.webp" width="1600" height="1200" loading="lazy"
+                            decoding="async" style="object-position: 50% 35%;"
+                            alt="Two wall-mounted network racks with organized patch panels and blue structured cabling coming from the ceiling">
+                        <figcaption class="gallery-item__caption">Network rack &amp; structured cabling</figcaption>
                     </figure>
                 </li>
-                <li class="gallery-item">
+                <li class="gallery-item gallery-item--tall">
                     <figure class="gallery-item__figure">
-                        <span class="gallery-item__placeholder" aria-hidden="true">Your photo</span>
-                        <figcaption class="gallery-item__caption">Network cabling</figcaption>
+                        <img src="images/work/maglock-installation.webp" width="900" height="1200" loading="lazy"
+                            decoding="async" style="object-position: 50% 30%;"
+                            alt="WIT technician on a ladder installing a magnetic lock above a glass office door">
+                        <figcaption class="gallery-item__caption">Access control: maglock installation</figcaption>
                     </figure>
                 </li>
-                <li class="gallery-item">
+                <li class="gallery-item gallery-item--tall">
                     <figure class="gallery-item__figure">
-                        <span class="gallery-item__placeholder" aria-hidden="true">Your photo</span>
-                        <figcaption class="gallery-item__caption">Office deployment</figcaption>
+                        <img src="images/work/lte-extender-installation.webp" width="900" height="1200" loading="lazy"
+                            decoding="async" style="object-position: 50% 45%;"
+                            alt="WIT technician mounting an outdoor LTE extender antenna on the brick wall of a house to bring cellular signal indoors">
+                        <figcaption class="gallery-item__caption">LTE extender installation</figcaption>
                     </figure>
                 </li>
-                <li class="gallery-item">
+                <li class="gallery-item gallery-item--tall">
                     <figure class="gallery-item__figure">
-                        <span class="gallery-item__placeholder" aria-hidden="true">Your photo</span>
-                        <figcaption class="gallery-item__caption">Security systems</figcaption>
+                        <img src="images/work/speaker-installation.webp" width="768" height="1024" loading="lazy"
+                            decoding="async" style="object-position: 50% 40%;"
+                            alt="WIT technician installing a ceiling speaker through an open drop-ceiling tile">
+                        <figcaption class="gallery-item__caption">Ceiling speaker installation</figcaption>
                     </figure>
                 </li>
-                <li class="gallery-item">
+                <li class="gallery-item gallery-item--tall">
                     <figure class="gallery-item__figure">
-                        <span class="gallery-item__placeholder" aria-hidden="true">Your photo</span>
-                        <figcaption class="gallery-item__caption">Cloud solutions</figcaption>
-                    </figure>
-                </li>
-                <li class="gallery-item">
-                    <figure class="gallery-item__figure">
-                        <span class="gallery-item__placeholder" aria-hidden="true">Your photo</span>
-                        <figcaption class="gallery-item__caption">Team workspace</figcaption>
+                        <img src="images/work/cable-raceway.webp" width="1280" height="739" loading="lazy"
+                            decoding="async" style="object-position: 60% 50%;"
+                            alt="WIT technician on a ladder installing a cable raceway along a hallway wall to conceal the access control wiring">
+                        <figcaption class="gallery-item__caption">Clean cable runs to access-controlled doors</figcaption>
                     </figure>
                 </li>
             </ul>
