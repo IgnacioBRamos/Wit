@@ -963,10 +963,6 @@ img {
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gallery-item__figure:hover img {
-    transform: scale(1.04);
-}
-
 .gallery-item__placeholder {
     position: absolute;
     top: 1rem;
@@ -989,6 +985,78 @@ img {
     color: var(--color-text);
     font-family: "Archia", sans-serif;
     font-size: 1.125rem;
+    font-weight: 600;
+}
+
+/* --- Link al lightbox (GLightbox) + animación al pasar el mouse --- */
+.gallery-item__link {
+    display: block;
+    height: 100%;
+    border-radius: 18px;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.gallery-item__link:hover,
+.gallery-item__link:focus-visible {
+    box-shadow: 0 16px 40px rgba(151, 67, 255, 0.25);
+    transform: translateY(-6px);
+}
+
+.gallery-item__link:hover img,
+.gallery-item__link:focus-visible img {
+    transform: scale(1.06);
+}
+
+.gallery-item__zoom {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(0, 14, 55, 0.75);
+    color: var(--color-text);
+    font-size: 1.25rem;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-item__link:hover .gallery-item__zoom,
+.gallery-item__link:focus-visible .gallery-item__zoom {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* En pantallas táctiles no hay hover: la lupa queda siempre visible */
+@media (hover: none) {
+    .gallery-item__zoom {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Lightbox con los colores de la marca */
+.goverlay {
+    background: rgba(0, 14, 55, 0.94);
+}
+
+.glightbox-clean .gslide-description {
+    background: var(--color-card);
+}
+
+.glightbox-clean .gdesc-inner {
+    padding: 14px 20px;
+}
+
+.glightbox-clean .gslide-title {
+    margin-bottom: 0;
+    color: var(--color-text);
+    font-family: "Archia", sans-serif;
+    font-size: 1rem;
     font-weight: 600;
 }
 
@@ -1627,6 +1695,8 @@ form textarea:focus {
     }
 
     .gallery-item__figure img,
+    .gallery-item__link,
+    .gallery-item__zoom,
     .form-success,
     .form-success__icon,
     .scroller[data-animated="true"] .scroller__inner,
@@ -1635,7 +1705,10 @@ form textarea:focus {
         transition: none;
     }
 
-    .gallery-item__figure:hover img {
+    .gallery-item__link:hover,
+    .gallery-item__link:focus-visible,
+    .gallery-item__link:hover img,
+    .gallery-item__link:focus-visible img {
         transform: none;
     }
 }

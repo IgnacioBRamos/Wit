@@ -319,3 +319,16 @@ async function handleSubmit(event) {
     if (submitBtn) submitBtn.disabled = false;
   }
 }
+
+// Galería: lightbox (GLightbox se carga desde el CDN solo en index.html)
+if (typeof GLightbox === "function" && document.querySelector(".glightbox")) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  GLightbox({
+    selector: ".glightbox",
+    touchNavigation: true,
+    loop: true,
+    openEffect: reduceMotion ? "none" : "zoom",
+    closeEffect: reduceMotion ? "none" : "zoom",
+    slideEffect: reduceMotion ? "none" : "slide",
+  });
+}
