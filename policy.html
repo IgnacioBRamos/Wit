@@ -4,50 +4,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | WIT Solutions Group</title>
     <meta name="description"
         content="WIT Solutions Group privacy policy. Learn how we collect, use, and protect your personal data when you use our website and contact form.">
-    <meta name="keywords"
-        content="privacy policy, data protection, privacy rights, data security, WIT Solutions Group">
     <meta name="author" content="WIT Solutions Group">
+    <meta name="theme-color" content="#000E37">
+    <link rel="canonical" href="https://www.witsolutionsgroup.com/policy.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WIT Solutions Group">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://www.witsolutionsgroup.com/policy.html">
+    <meta property="og:title" content="Privacy Policy | WIT Solutions Group">
+    <meta property="og:description"
+        content="Learn how WIT Solutions Group collects, uses, and protects your personal data.">
+    <meta name="twitter:card" content="summary">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="preload" href="./font/Archia-Bold.woff" as="font" type="font/woff" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
-    <link rel="shortcut icon" href="./images/brand/ZorroWit.svg">
-    <title>Privacy Policy | WIT Solutions Group</title>
+    <link rel="icon" href="./images/brand/ZorroWit.svg" type="image/svg+xml">
 </head>
 
 <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+        <!-- Remix Icon 4.5.0 (Apache-2.0) -->
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
     <header class="header">
         <div class="section-container">
             <div class="nav-wrapper">
                 <div class="logo">
-                    <a href="./index.html" class="logo-content">
-                        <img src="images/brand/ZorroWit.svg" width="20" alt="WIT Solutions Group">
+                    <a href="./" class="logo-content" aria-label="WIT Solutions Group — home">
+                        <img src="images/brand/ZorroWit.svg" width="30" height="30" alt="">
                         <span>WIT</span>
                     </a>
                 </div>
 
-                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="main-nav">
                     <span class="hamburger"></span>
                     <span class="hamburger"></span>
                     <span class="hamburger"></span>
                 </button>
 
-                <nav class="nav">
+                <nav class="nav" id="main-nav" aria-label="Main">
                     <ul class="nav-list">
                         <li class="nav-item">
-                            <a href="./index.html#services" class="nav-link">Services</a>
+                            <a href="./#services" class="nav-link">Services</a>
                         </li>
                         <li class="nav-item">
-                            <a href="./index.html#why-choose-us" class="nav-link">Why choose us</a>
+                            <a href="./#why-choose-us" class="nav-link">Why choose us</a>
                         </li>
                         <li class="nav-item">
-                            <a href="./index.html#gallery" class="nav-link">Gallery</a>
+                            <a href="./#gallery" class="nav-link">Gallery</a>
                         </li>
-                        <li class="nav-item">
-                            <a href="./index.html#contact" class="nav-link">Contact</a>
+                        <li class="nav-item nav-item--cta">
+                            <a href="./#contact" class="nav-link nav-link--cta">Contact</a>
                         </li>
                     </ul>
                 </nav>
@@ -57,11 +75,11 @@
         </div>
     </header>
 
-    <main class="main-section">
+    <main class="main-section" id="main">
         <div class="section-container">
             <article class="policy-container">
-                <a href="./index.html" class="policy-back">
-                    <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                <a href="./" class="policy-back">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
                     Back to home
                 </a>
 
@@ -149,10 +167,9 @@
     </main>
 
     <footer class="footer-section">
-        <div class="section-container">
-            <hr>
-            <p class="copyright">© 2025 WIT Solutions Group. · <a href="./policy.html">Privacy Policy</a></p>
-            <p class="copyright">© This website is powered by WIT digital</p>
+        <div class="section-container footer-bar">
+            <p>© 2026 WIT Solutions Group · <a href="./policy.html">Privacy Policy</a></p>
+            <p>Powered by WIT digital</p>
         </div>
     </footer>
 

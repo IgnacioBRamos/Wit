@@ -1,21 +1,14 @@
+// Header: background on scroll (single passive listener)
+const header = document.querySelector(".header");
 
-window.addEventListener("scroll", function () {
-  const header = document.querySelector(".header-section") || document.querySelector(".header");
+function updateHeaderOnScroll() {
+  if (header) header.classList.toggle("scrolled", window.scrollY > 50);
+}
 
-  if (header && window.scrollY > 50) {
-    header.classList.add("scrolled");
-  } else if (header) {
-    header.classList.remove("scrolled");
-  }
-});
+window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+updateHeaderOnScroll();
 
-
-
-
-
-
-
-
+// Logo scroller: duplicate items for the infinite animation (skipped with reduced motion)
 const scrollers = document.querySelectorAll(".scroller");
 
 if (scrollers.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -23,123 +16,65 @@ if (scrollers.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)
 }
 
 function addAnimation() {
-  scrollers.forEach(scroller => {
-    scroller.setAttribute('data-animated', true);
-    const scrollerInner = scroller.querySelector('.scroller__inner');
-    const scrollerContent = Array.from(scrollerInner.children);
+  scrollers.forEach((scroller) => {
+    scroller.setAttribute("data-animated", true);
+    const scrollerInner = scroller.querySelector(".scroller__inner");
+    if (!scrollerInner) return;
 
-    scrollerContent.forEach(item => {
+    Array.from(scrollerInner.children).forEach((item) => {
       const duplicatedItem = item.cloneNode(true);
       duplicatedItem.setAttribute("aria-hidden", true);
+      // Duplicates are decorative: keep their alt text out of the accessibility tree
+      duplicatedItem.querySelectorAll("img").forEach((img) => img.setAttribute("alt", ""));
       scrollerInner.appendChild(duplicatedItem);
-
-    })
-  })
+    });
+  });
 }
 
-
-
-
-
-// Navbar functionality
+// Mobile navigation
 (() => {
-  const mobileToggle = document.querySelector('.mobile-menu-toggle');
-  const nav = document.querySelector('.nav');
-  const overlay = document.querySelector('.mobile-overlay');
-  const dropdowns = document.querySelectorAll('.dropdown');
+  const mobileToggle = document.querySelector(".mobile-menu-toggle");
+  const nav = document.querySelector(".nav");
+  const overlay = document.querySelector(".mobile-overlay");
 
-  // Toggle mobile menu
-  function toggleMobileMenu() {
-    const isOpen = nav.classList.contains('active');
-    
-    nav.classList.toggle('active');
-    overlay.classList.toggle('active');
-    mobileToggle.classList.toggle('active');
-    
-    // Prevent body scroll when menu is open
-    if (!isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+  if (!mobileToggle || !nav || !overlay) return;
+
+  const isOpen = () => nav.classList.contains("active");
+
+  function setMenuState(open) {
+    nav.classList.toggle("active", open);
+    overlay.classList.toggle("active", open);
+    mobileToggle.classList.toggle("active", open);
+    mobileToggle.setAttribute("aria-expanded", String(open));
+    mobileToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // Prevent body scroll while the menu is open
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  const closeMobileMenu = () => setMenuState(false);
+
+  mobileToggle.addEventListener("click", () => setMenuState(!isOpen()));
+  overlay.addEventListener("click", closeMobileMenu);
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 992 && isOpen()) closeMobileMenu();
+  });
+
+  window.addEventListener("scroll", () => {
+    if (isOpen()) closeMobileMenu();
+  }, { passive: true });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      closeMobileMenu();
+      mobileToggle.focus();
     }
-  }
+  });
 
-  // Close mobile menu
-  function closeMobileMenu() {
-    nav.classList.remove('active');
-    overlay.classList.remove('active');
-    mobileToggle.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  // Toggle dropdown
-  function toggleDropdown(dropdown) {
-    const isActive = dropdown.classList.contains('active');
-    
-    // Close all other dropdowns
-    dropdowns.forEach(d => d.classList.remove('active'));
-    
-    // Toggle current dropdown
-    if (!isActive) {
-      dropdown.classList.add('active');
-    }
-  }
-
-  // Event listeners - solo si los elementos existen
-  if (mobileToggle && nav && overlay) {
-    mobileToggle.addEventListener('click', toggleMobileMenu);
-    overlay.addEventListener('click', closeMobileMenu);
-
-    // Close mobile menu on window resize
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 992) {
-        closeMobileMenu();
-      }
-    });
-
-    // Close mobile menu on scroll
-    window.addEventListener('scroll', () => {
-      if (nav.classList.contains('active')) {
-        closeMobileMenu();
-      }
-    });
-
-    // Close mobile menu when clicking on nav links
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        closeMobileMenu();
-      });
-    });
-  }
-
-  // Dropdown functionality - solo si existen dropdowns
-  if (dropdowns.length > 0) {
-    dropdowns.forEach(dropdown => {
-      const toggle = dropdown.querySelector('.dropdown-toggle');
-      
-      if (toggle) {
-        toggle.addEventListener('click', (e) => {
-          e.preventDefault();
-          toggleDropdown(dropdown);
-        });
-      }
-    });
-
-    // Close dropdowns when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.dropdown')) {
-        dropdowns.forEach(d => d.classList.remove('active'));
-      }
-    });
-  }
+  nav.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", closeMobileMenu);
+  });
 })();
-
-
-
-
-
-
 
 const contactForm = document.getElementById("formulario");
 const formContainer = document.querySelector(".contact-form-panel");
@@ -161,11 +96,18 @@ const REGEX_PHONE = /^\+?\d+$/;
 
 const FORM_FIELD_IDS = ["name", "email", "phone", "message"];
 
+// Accept common phone formats like "+1 (202) 948-4230" by removing spaces, dots, dashes and parentheses
+function normalizePhone(value) {
+  return value.trim().replace(/[\s().-]/g, "");
+}
+
 function trimFormFields() {
   FORM_FIELD_IDS.forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = el.value.trim();
   });
+  const phone = document.getElementById("phone");
+  if (phone) phone.value = normalizePhone(phone.value);
 }
 
 function validateName(value) {
@@ -188,10 +130,10 @@ function validateEmail(value) {
 }
 
 function validatePhone(value) {
-  const phone = value.trim();
+  const phone = normalizePhone(value);
   if (!phone) return "Please enter your phone number.";
   if (!REGEX_PHONE.test(phone)) {
-    return "Use digits only. Optional leading +. No spaces or dashes.";
+    return "Please enter a valid phone number (digits, optional leading +).";
   }
   const digits = phone.startsWith("+") ? phone.slice(1) : phone;
   if (digits.length < FORM_LIMITS.phoneMin) {
@@ -298,17 +240,6 @@ function applyFormErrors(errors) {
   setPrivacyError(errors.privacy ?? null);
 }
 
-// function focusFirstInvalidField(errors) {
-//   const order = ["name", "email", "phone", "message", "privacy"];
-//   const firstId = order.find((id) => errors[id]);
-//   const target =
-//     firstId === "privacy"
-//       ? document.getElementById("privacy")
-//       : document.getElementById(firstId);
-
-//   target?.focus({ preventScroll: false });
-// }
-
 function showFormSuccess() {
   if (!formContainer || !formSuccess) return;
   formContainer.classList.add("is-success");
@@ -362,7 +293,6 @@ async function handleSubmit(event) {
   const errors = collectFormErrors();
   if (Object.keys(errors).length > 0) {
     applyFormErrors(errors);
-    //focusFirstInvalidField(errors);
     return;
   }
 
@@ -389,120 +319,3 @@ async function handleSubmit(event) {
     if (submitBtn) submitBtn.disabled = false;
   }
 }
-
-
-
-
-
-
-
-
-/* Gallery lightbox */
-// (() => {
-//   const lightbox = document.getElementById("lightbox");
-//   const lightboxImg = document.getElementById("lightbox-img");
-//   const lightboxCaption = document.getElementById("lightbox-caption");
-//   const galleryItems = document.querySelectorAll(".gallery-item");
-
-//   if (!lightbox || !galleryItems.length) return;
-
-//   const images = Array.from(galleryItems).map((item) => ({
-//     src: item.querySelector("img")?.src || "",
-//     alt: item.querySelector("img")?.alt || "",
-//     caption: item.querySelector(".gallery-item__caption")?.textContent || "",
-//   }));
-
-//   let currentIndex = 0;
-
-//   function openLightbox(index) {
-//     currentIndex = index;
-//     updateLightboxImage();
-//     lightbox.hidden = false;
-//     lightbox.classList.add("is-open");
-//     document.body.style.overflow = "hidden";
-//   }
-
-//   function closeLightbox() {
-//     lightbox.classList.remove("is-open");
-//     lightbox.hidden = true;
-//     document.body.style.overflow = "";
-//   }
-
-//   function updateLightboxImage() {
-//     const img = images[currentIndex];
-//     if (!img || !lightboxImg) return;
-//     lightboxImg.src = img.src.replace("w=800", "w=1200");
-//     lightboxImg.alt = img.alt;
-//     if (lightboxCaption) lightboxCaption.textContent = img.caption;
-//   }
-
-//   function showNext() {
-//     currentIndex = (currentIndex + 1) % images.length;
-//     updateLightboxImage();
-//   }
-
-//   function showPrev() {
-//     currentIndex = (currentIndex - 1 + images.length) % images.length;
-//     updateLightboxImage();
-//   }
-
-//   galleryItems.forEach((item, index) => {
-//     item.addEventListener("click", () => openLightbox(index));
-//   });
-
-//   lightbox.querySelector(".lightbox__close")?.addEventListener("click", closeLightbox);
-//   lightbox.querySelector(".lightbox__nav--next")?.addEventListener("click", showNext);
-//   lightbox.querySelector(".lightbox__nav--prev")?.addEventListener("click", showPrev);
-
-//   lightbox.addEventListener("click", (e) => {
-//     if (e.target === lightbox) closeLightbox();
-//   });
-
-//   document.addEventListener("keydown", (e) => {
-//     if (!lightbox.classList.contains("is-open")) return;
-//     if (e.key === "Escape") closeLightbox();
-//     if (e.key === "ArrowRight") showNext();
-//     if (e.key === "ArrowLeft") showPrev();
-//   });
-// })();
-
-
-
-
-
-
-
-
-
-// Animación del subrayado en la sección de servicios
-const servicesSection = document.querySelector('.services-section');
-const servicesH2 = document.querySelector('.services-section h2');
-
-if (servicesSection && servicesH2) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        servicesH2.classList.add('animated');
-      } else {
-        servicesH2.classList.remove('animated');
-      }
-    });
-  }, {
-    threshold: 0.2, // Se activa cuando el 20% de la sección es visible
-    rootMargin: '0px'
-  });
-
-  observer.observe(servicesSection);
-}
-
-
-
-
-
-
-
-
-const lightbox = GLightbox({
-  touchNavigation: true,
-  loop: true,
-});
