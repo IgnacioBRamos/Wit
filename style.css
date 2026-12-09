@@ -326,8 +326,9 @@ img {
     padding-inline: 0;
 }
 
+/* Logo completo (zorro + WIT + Solutions Group), versión blanca para fondo oscuro */
 .logo {
-    width: 40px;
+    flex: none;
 }
 
 .logo-content {
@@ -336,17 +337,11 @@ img {
     gap: 0.75rem;
 }
 
-.logo-content > span {
-    font-family: "Archia", sans-serif;
-    font-size: 1.375rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-}
 
 .logo img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+    display: block;
+    width: auto;
+    height: 44px;
 }
 
 .mobile-menu-toggle {
@@ -1916,8 +1911,8 @@ form textarea:focus {
         --section-inner-gap: 2.5rem;
     }
 
-    .logo {
-        width: 32px;
+    .logo img {
+        height: 36px;
     }
 
     .mobile-menu-toggle {
