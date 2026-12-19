@@ -1,3 +1,17 @@
 RewriteEngine On
-RewriteRule ^policy\.html$ /privacy-policy.html [R=301,L]
-RewriteRule ^privacy-policy/?$ /privacy-policy.html [R=301,L]
+
+# URL vieja de la política (antes policy.html): directo a la URL limpia nueva
+RewriteRule ^policy(\.html)?/?$ /privacy-policy [R=301,L]
+
+# index.html a la raíz (evita /index como URL)
+RewriteCond %{THE_REQUEST} \s/index(\.html)?[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# Redirige si alguien entra con .html a la URL limpia
+RewriteCond %{THE_REQUEST} \s/(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Carga el archivo .html interno cuando entran sin extensión
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
