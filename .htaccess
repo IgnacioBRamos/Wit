@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^policy\.html$ /privacy-policy.html [R=301,L]
+RewriteRule ^privacy-policy/?$ /privacy-policy.html [R=301,L]
